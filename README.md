@@ -6,7 +6,7 @@ Chromatic microphone tuner with string presets, custom tunings, cents deviation,
 
 ## What it does
 
-- Chromatic live tuning
+- Chromatic and selected-string live tuning with a signed cents meter
 - Nine preset instrument families and arbitrary custom strings
 - Adjustable concert pitch and reference tone
 
@@ -39,3 +39,5 @@ No analytics or accounts are built in. Local file tools process only the paths y
 ## Development
 
 Run the validation commands above before submitting changes. GitHub Actions runs these checks on pushes and pull requests. See the workflow for the reproducible toolchain. A successful workflow verifies the tested paths; manual audio-device behavior is documented separately.
+
+Selected-string mode measures pitch against the chosen target even when another chromatic note is closer. The tuner removes waveform DC offset before estimating pitch. Stopping also releases pending microphone access if it returns after you stop.
